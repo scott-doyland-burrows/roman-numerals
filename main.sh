@@ -3,7 +3,8 @@ function check_error {
 }
 
 function read_numerals {
-  echo "Enter numerals";read numeralslist
+  echo "Enter numerals";read numeralslistread
+  numeralslist=`echo "$numeralslistread" | tr [a-z] [A-Z]`
 }
 
 function write_numerals {
@@ -13,7 +14,7 @@ do
     I) numeralsarray+=("1") ;; V) numeralsarray+=("5") ;;
     X) numeralsarray+=("10") ;; L) numeralsarray+=("50") ;;
     C) numeralsarray+=("100") ;; D) numeralsarray+=("500") ;;
-    M) numeralsarray+=("1000") ;; *) echo "Not a Roman Numeral";return 10;exit ;;
+    M) numeralsarray+=("1000") ;; *) echo "Not a Roman Numeral";return 10 ;;
   esac
 done <<<$(echo "$numeralslist" | fold -w 1)
 }
@@ -33,7 +34,6 @@ do
   then
     echo "Decimal $total";exit
   fi
-sleep 1
 done
 }
 
@@ -41,4 +41,3 @@ read_numerals
 write_numerals
 check_error
 add_numerals
-
