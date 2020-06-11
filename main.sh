@@ -1,8 +1,3 @@
-function set_vars {
-  numeralsfile=numerals.out
-  linenumber=1
-}
-
 function check_error {
   test $? -gt 0 && exit 10
 }
@@ -12,42 +7,36 @@ function read_numerals {
 }
 
 function write_numerals {
->$numeralsfile
-echo "$numeralslist" | fold -w1 |
 while read numeral 
 do
   case $numeral in
-    I) echo 1 >> $numeralsfile ;; V) echo 5 >> $numeralsfile ;;
-    X) echo 10 >> $numeralsfile ;; L) echo 50 >> $numeralsfile ;;
-    C) echo 100 >> $numeralsfile ;; D) echo 500 >> $numeralsfile ;;
-    M) echo 1000 >> $numeralsfile ;; *) echo "Not a Roman Numeral";return 10;exit ;;
+    I) numeralsarray+=("1") ;; V) numeralsarray+=("5") ;;
+    X) numeralsarray+=("10") ;; L) numeralsarray+=("50") ;;
+    C) numeralsarray+=("100") ;; D) numeralsarray+=("500") ;;
+    M) numeralsarray+=("1000") ;; *) echo "Not a Roman Numeral";return 10;exit ;;
   esac
-done
+done <<<$(echo "$numeralslist" | fold -w 1)
 }
 
 function add_numerals {
-totallines=`cat $numeralsfile | wc -l`
-cat $numeralsfile | 
-while read line
+while true 
 do
-  one=`sed -n "$((linenumber))p" < $numeralsfile`
-  two=`sed -n "$((linenumber + 1))p" < $numeralsfile`
-  if [[ $one -lt $two ]]
+  if [[ "${numeralsarray[$i]}" -lt "${numeralsarray[$i+1]}" ]]
   then
-    total=$((total - one + two))
-    linenumber=$(($linenumber +2))
+    total=$(($total - ${numeralsarray[$i]} + ${numeralsarray[$i+1]}))
+    i=$((i+2))
   else
-    total=$((total + one))
-    linenumber=$(($linenumber + 1))
+    total=$(($total + ${numeralsarray[$i]}))
+    i=$((i+1))
   fi
-  if [[ $linenumber -gt $totallines ]]
+  if [[ $i -eq ${#numeralsarray[@]} ]]
   then
     echo "Decimal $total";exit
   fi
+sleep 1
 done
 }
 
-set_vars
 read_numerals
 write_numerals
 check_error
