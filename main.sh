@@ -22,7 +22,7 @@ done <<<$(echo "$numeralslist" | fold -w 1)
 function add_numerals {
 while true 
 do
-  if [[ "${numeralsarray[$i]}" -lt "${numeralsarray[$i+1]}" ]]
+  if [[ ${numeralsarray[$i]} -lt ${numeralsarray[$i+1]} ]]
   then
     total=$(($total - ${numeralsarray[$i]} + ${numeralsarray[$i+1]}))
     i=$((i+2))
