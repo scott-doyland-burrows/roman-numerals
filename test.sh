@@ -2,7 +2,9 @@
 #!/bin/bash
 set -eu -o pipefail
 
-roman_numerals=$(echo $1 | tr a-z A-Z)
+
+echo "Enter numerals";read numeralslistread
+roman_numerals=$(echo $numeralslistread |  tr a-z A-Z)
 
 # Test that it is valid
 [[ "${roman_numerals//[IVXLCDM]/}" == "" ]] || \
