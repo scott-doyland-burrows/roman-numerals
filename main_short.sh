@@ -1,6 +1,6 @@
 function read_numerals {
-  echo "Enter numerals";read numeralslistread
-  numeralslist=`echo "$numeralslistread" | tr [a-z] [A-Z]`
+  echo "Enter numerals";read -r numeralslistread
+  numeralslist=`echo $numeralslistread | sed 's/\\\//g' | tr [a-z] [A-Z]`
 }
 
 function write_numerals {
