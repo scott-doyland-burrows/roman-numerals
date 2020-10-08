@@ -1,3 +1,4 @@
+
 function check_error {
   test $? -gt 0 && exit 10
 }
